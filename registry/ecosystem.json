@@ -1196,5 +1196,45 @@
       "status": "indexed-external",
       "note": "Metadata and lean-toolchain read from the GitHub repository. The root package builds the hook (Examples/TransferHook.lean); the 1,542 Solanalib proof declarations are in verification/solanalib, a separate Lake project with path dependencies that this listing's build does not cover. Compiled bytes against source are tested, not proven. Fork of aeyakovenko/lean-svm, rebased onto its main at d27a8bf; no third-party audit."
     }
+  },
+  {
+    "slug": "token-swap-lean",
+    "packageName": "augustesirois/token-swap-lean",
+    "version": "7249bfd344e532e4c4bca34b172120218733837c",
+    "tier": "ecosystem",
+    "category": "defi",
+    "summary": "A Lean 4 model of QuickNode's token-swap AMM (Anchor) with proofs for every u64: the pool invariant over any reachable state, k never decreasing, unreachable swap errors, no-profit round trip. About the model, not the bytes.",
+    "license": "MIT",
+    "repository": {
+      "url": "https://github.com/augustesirois/token-swap-lean",
+      "owner": "augustesirois",
+      "repo": "token-swap-lean",
+      "defaultBranch": "main"
+    },
+    "github": {
+      "stars": 0,
+      "language": "Lean",
+      "pushedAt": "2026-12-08T21:00:34Z",
+      "indexedAt": "2026-12-09T00:00:00Z"
+    },
+    "lean": {
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "rootModule": "TokenSwap",
+      "requiresMathlib": false
+    },
+    "solana": {
+      "programs": [
+        "SPL-Token"
+      ],
+      "useCase": "Check what a constant-product AMM's handlers guarantee for every amount, or use it as a worked example of modelling an Anchor program in Lean and proving its invariants."
+    },
+    "install": {
+      "cli": "git clone https://github.com/augustesirois/token-swap-lean.git && cd token-swap-lean && lake build",
+      "lakeRequire": "[[require]]\nname = \"TokenSwap\"\ngit = \"https://github.com/augustesirois/token-swap-lean\"\nrev = \"7249bfd344e532e4c4bca34b172120218733837c\""
+    },
+    "verification": {
+      "status": "indexed-external",
+      "note": "Metadata and lean-toolchain read from the GitHub repository."
+    }
   }
 ]
